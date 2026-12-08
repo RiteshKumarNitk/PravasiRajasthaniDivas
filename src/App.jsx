@@ -34,14 +34,16 @@ export default function App() {
             </div>
           </a>
 
-          <nav className="header-nav" aria-label="Page sections">
-            <a href="#document" className="nav-link">
-              Document
-            </a>
-            <a href="#gallery" className="nav-link">
-              Images
-            </a>
-          </nav>
+          {GALLERY_IMAGES.length > 0 && (
+            <nav className="header-nav" aria-label="Page sections">
+              <a href="#document" className="nav-link">
+                Document
+              </a>
+              <a href="#gallery" className="nav-link">
+                Images
+              </a>
+            </nav>
+          )}
 
           <div className="event-pill">
             <Calendar size={14} />
@@ -69,24 +71,26 @@ export default function App() {
         </section>
 
         {/* Images */}
-        <section id="gallery" className="gallery-section">
-          <div className="gallery-grid">
-            {GALLERY_IMAGES.map((item) => (
-              <article key={item.id} className="gallery-card">
-                <button
-                  type="button"
-                  className="gallery-img-btn"
-                  onClick={() => setLightboxImage(item)}
-                >
-                  <img src={item.src} alt={item.title} className="gallery-img" />
-                </button>
-                <div className="gallery-body">
-                  <h3 className="gallery-title">{item.title}</h3>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        {GALLERY_IMAGES.length > 0 && (
+          <section id="gallery" className="gallery-section">
+            <div className="gallery-grid">
+              {GALLERY_IMAGES.map((item) => (
+                <article key={item.id} className="gallery-card">
+                  <button
+                    type="button"
+                    className="gallery-img-btn"
+                    onClick={() => setLightboxImage(item)}
+                  >
+                    <img src={item.src} alt={item.title} className="gallery-img" />
+                  </button>
+                  <div className="gallery-body">
+                    <h3 className="gallery-title">{item.title}</h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       {lightboxImage && (

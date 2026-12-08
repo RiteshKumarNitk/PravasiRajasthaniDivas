@@ -19,18 +19,7 @@ export const DOCUMENTS = [
   },
 ]
 
-export const GALLERY_IMAGES = [
-  {
-    id: 'jda-banner',
-    title: 'Pravasi Rajasthani Divas & Scheme Launch Banner',
-    src: '/images/jda-scheme-banner.jpg',
-  },
-  {
-    id: 'pravasi-emblem',
-    title: 'Pravasi Rajasthan Emblem',
-    src: '/images/pravasi-emblem.jpg',
-  },
-]
+export const GALLERY_IMAGES = []
 
 export const WHITE_PAPER_SAMPLE = {
   docCode: 'JDA / PRD / WP-01',
