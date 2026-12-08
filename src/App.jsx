@@ -1,9 +1,6 @@
 import { useState } from 'react'
 import {
   Calendar,
-  Download,
-  ExternalLink,
-  FileText,
   MapPin,
   X,
   ZoomIn,
@@ -38,9 +35,6 @@ export default function App() {
           </a>
 
           <nav className="header-nav" aria-label="Page sections">
-            <a href="#banner" className="nav-link">
-              Banner
-            </a>
             <a href="#document" className="nav-link">
               Document
             </a>
@@ -60,76 +54,18 @@ export default function App() {
       </header>
 
       <main id="top" className="page-main">
-        {/* Banner */}
-        <section id="banner" className="hero-section">
-          <div className="hero-card">
-            <div
-              className="hero-banner-wrap"
-              onClick={() =>
-                setLightboxImage({
-                  title: `${SITE_INFO.eventTitle} — ${SITE_INFO.schemeTitle}`,
-                  src: SITE_INFO.bannerImage,
-                })
-              }
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  setLightboxImage({
-                    title: `${SITE_INFO.eventTitle} — ${SITE_INFO.schemeTitle}`,
-                    src: SITE_INFO.bannerImage,
-                  })
-                }
-              }}
-            >
-              <img
-                src={SITE_INFO.bannerImage}
-                alt="Jaipur Development Authority Pravasi Rajasthani Divas Scheme Launching Banner"
-                className="hero-banner-img"
-              />
-            </div>
-          </div>
-        </section>
-
         {/* Middle Document */}
         <section id="document" className="document-section">
           <div className="paper-frame">
-            <div className="paper-toolbar">
-                <div className="doc-info" style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                  <FileText size={16} color="#8b543b" />
-                  <span className="doc-info-title">{activeDoc.title}</span>
-                </div>
-
-                <div className="doc-actions">
-                  <a
-                    href={activeDoc.fileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-secondary btn-sm"
-                  >
-                    <ExternalLink size={14} />
-                    Open
-                  </a>
-                  <a
-                    href={activeDoc.fileUrl}
-                    download={activeDoc.fileName}
-                    className="btn btn-primary btn-sm"
-                  >
-                    <Download size={14} />
-                    Download
-                  </a>
-                </div>
-              </div>
-
-              <div className="pdf-viewer-wrap">
-                <iframe
-                  key={activeDoc.fileUrl}
-                  src={`${activeDoc.fileUrl}#view=FitH`}
-                  title={activeDoc.title}
-                  className="pdf-iframe"
-                />
-              </div>
+            <div className="pdf-viewer-wrap">
+              <iframe
+                key={activeDoc.fileUrl}
+                src={`${activeDoc.fileUrl}#toolbar=0&navpanes=0&view=FitH`}
+                title={activeDoc.title}
+                className="pdf-iframe"
+              />
             </div>
+          </div>
         </section>
 
         {/* Images */}
