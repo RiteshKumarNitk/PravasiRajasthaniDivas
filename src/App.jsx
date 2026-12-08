@@ -18,8 +18,6 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className="spectrum-bar" aria-hidden="true" />
-
       <header className="site-header">
         <div className="header-inner">
           <a href="#top" className="brand">

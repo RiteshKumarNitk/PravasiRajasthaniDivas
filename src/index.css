@@ -40,26 +40,6 @@ button {
   cursor: pointer;
 }
 
-.spectrum-bar {
-  height: 5px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    #8b6bb1 0%,
-    #8b6bb1 16.6%,
-    #d9a73e 16.6%,
-    #d9a73e 33.3%,
-    #2b947e 33.3%,
-    #2b947e 50%,
-    #3b8cd0 50%,
-    #3b8cd0 66.6%,
-    #e67e22 66.6%,
-    #e67e22 83.3%,
-    #b83b3b 83.3%,
-    #b83b3b 100%
-  );
-}
-
 /* Header */
 .site-header {
   position: sticky;
